@@ -1,0 +1,4 @@
+model,n_bands,experiment,BOA_median,BOA_median_all,PA_low,PA_middle,PA_high,UA_low,UA_middle,UA_high,IoU,n_patches,n_patches_with_positive
+tinyunet16_4b_s1,4,a_cloud,0.9102,0.9312,1.4157,35.1351,63.4492,0.5148,25.9974,73.4878,0.8214,975,777
+tinyunet16_4b_s1,4,b_shadow,0.8434,0.9074,9.9112,74.8521,15.2367,4.8817,54.5858,40.5325,0.5619,975,676
+tinyunet16_4b_s1,4,c_invalid,0.9018,0.9272,1.287,37.323,61.39,0.3861,18.9189,80.695,0.8506,975,777

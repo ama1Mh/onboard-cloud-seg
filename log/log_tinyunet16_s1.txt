@@ -1,0 +1,140 @@
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from WANDB_API_KEY.
+wandb: Currently logged in as: ama1mh (amalmh) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: Tracking run with wandb version 0.28.1
+wandb: Run data is saved locally in /kaggle/working/onboard-cloud-seg/wandb/run-20261125_224119-yns88mxn
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run tinyunet16_4b_s1
+wandb: ⭐️ View project at https://wandb.ai/amalmh/onboard-cloud-seg
+wandb: 🚀 View run at https://wandb.ai/amalmh/onboard-cloud-seg/runs/yns88mxn
+run tinyunet16_4b_s1 on cuda
+parameters: 1,942,772
+epoch   1  train 0.8097  val 0.7527  val mIoU 0.385 (thin 0.000, shadow 0.257)  lr 1e-03  215s
+epoch   2  train 0.6916  val 0.6795  val mIoU 0.444 (thin 0.149, shadow 0.258)  lr 1e-03  205s
+epoch   3  train 0.6163  val 0.6133  val mIoU 0.449 (thin 0.079, shadow 0.291)  lr 1e-03  205s
+epoch   4  train 0.5819  val 0.6149  val mIoU 0.497 (thin 0.278, shadow 0.293)  lr 1e-03  204s
+epoch   5  train 0.5642  val 0.5972  val mIoU 0.499 (thin 0.201, shadow 0.332)  lr 1e-03  205s
+epoch   6  train 0.5469  val 0.5621  val mIoU 0.533 (thin 0.282, shadow 0.342)  lr 1e-03  205s
+epoch   7  train 0.5230  val 0.5308  val mIoU 0.560 (thin 0.353, shadow 0.360)  lr 1e-03  205s
+epoch   8  train 0.5097  val 0.5193  val mIoU 0.526 (thin 0.206, shadow 0.373)  lr 1e-03  205s
+epoch   9  train 0.4886  val 0.5165  val mIoU 0.521 (thin 0.203, shadow 0.344)  lr 1e-03  205s
+epoch  10  train 0.4784  val 0.4605  val mIoU 0.595 (thin 0.390, shadow 0.398)  lr 1e-03  206s
+epoch  11  train 0.4673  val 0.4612  val mIoU 0.587 (thin 0.373, shadow 0.380)  lr 1e-03  206s
+epoch  12  train 0.4568  val 0.5122  val mIoU 0.557 (thin 0.319, shadow 0.360)  lr 1e-03  207s
+epoch  13  train 0.4519  val 0.4960  val mIoU 0.563 (thin 0.350, shadow 0.335)  lr 1e-03  207s
+epoch  14  train 0.4391  val 0.4578  val mIoU 0.586 (thin 0.376, shadow 0.395)  lr 1e-03  207s
+epoch  15  train 0.4306  val 0.4456  val mIoU 0.606 (thin 0.417, shadow 0.404)  lr 1e-03  207s
+epoch  16  train 0.4254  val 0.4080  val mIoU 0.621 (thin 0.434, shadow 0.419)  lr 1e-03  207s
+epoch  17  train 0.4137  val 0.4419  val mIoU 0.612 (thin 0.420, shadow 0.424)  lr 1e-03  207s
+epoch  18  train 0.4062  val 0.4069  val mIoU 0.636 (thin 0.455, shadow 0.448)  lr 1e-03  206s
+epoch  19  train 0.4003  val 0.3971  val mIoU 0.627 (thin 0.433, shadow 0.437)  lr 1e-03  205s
+epoch  20  train 0.3911  val 0.3979  val mIoU 0.634 (thin 0.442, shadow 0.455)  lr 1e-03  206s
+epoch  21  train 0.3891  val 0.4198  val mIoU 0.614 (thin 0.399, shadow 0.442)  lr 1e-03  206s
+epoch  22  train 0.3857  val 0.3944  val mIoU 0.648 (thin 0.478, shadow 0.462)  lr 1e-03  206s
+epoch  23  train 0.3853  val 0.3694  val mIoU 0.655 (thin 0.480, shadow 0.479)  lr 1e-03  207s
+epoch  24  train 0.3746  val 0.3979  val mIoU 0.627 (thin 0.380, shadow 0.480)  lr 1e-03  206s
+epoch  25  train 0.3675  val 0.3852  val mIoU 0.642 (thin 0.444, shadow 0.484)  lr 1e-03  206s
+epoch  26  train 0.3649  val 0.3919  val mIoU 0.643 (thin 0.451, shadow 0.490)  lr 1e-03  207s
+epoch  27  train 0.3646  val 0.4033  val mIoU 0.637 (thin 0.467, shadow 0.426)  lr 1e-03  207s
+epoch  28  train 0.3620  val 0.3524  val mIoU 0.665 (thin 0.475, shadow 0.507)  lr 1e-03  207s
+epoch  29  train 0.3543  val 0.4087  val mIoU 0.649 (thin 0.452, shadow 0.504)  lr 1e-03  207s
+epoch  30  train 0.3603  val 0.4144  val mIoU 0.632 (thin 0.459, shadow 0.434)  lr 1e-03  206s
+epoch  31  train 0.3563  val 0.3837  val mIoU 0.642 (thin 0.442, shadow 0.467)  lr 1e-03  205s
+epoch  32  train 0.3517  val 0.3678  val mIoU 0.666 (thin 0.479, shadow 0.521)  lr 1e-03  205s
+epoch  33  train 0.3491  val 0.3626  val mIoU 0.673 (thin 0.509, shadow 0.517)  lr 1e-04  204s
+epoch  34  train 0.3262  val 0.3334  val mIoU 0.681 (thin 0.498, shadow 0.536)  lr 1e-04  204s
+epoch  35  train 0.3204  val 0.3306  val mIoU 0.685 (thin 0.504, shadow 0.542)  lr 1e-04  204s
+epoch  36  train 0.3183  val 0.3296  val mIoU 0.684 (thin 0.499, shadow 0.540)  lr 1e-04  205s
+epoch  37  train 0.3162  val 0.3251  val mIoU 0.689 (thin 0.513, shadow 0.543)  lr 1e-04  205s
+epoch  38  train 0.3141  val 0.3261  val mIoU 0.689 (thin 0.518, shadow 0.541)  lr 1e-04  204s
+epoch  39  train 0.3142  val 0.3228  val mIoU 0.690 (thin 0.513, shadow 0.546)  lr 1e-04  205s
+epoch  40  train 0.3140  val 0.3221  val mIoU 0.690 (thin 0.517, shadow 0.546)  lr 1e-04  205s
+epoch  41  train 0.3138  val 0.3208  val mIoU 0.693 (thin 0.522, shadow 0.547)  lr 1e-04  205s
+epoch  42  train 0.3115  val 0.3237  val mIoU 0.688 (thin 0.514, shadow 0.538)  lr 1e-04  206s
+epoch  43  train 0.3121  val 0.3269  val mIoU 0.689 (thin 0.510, shadow 0.549)  lr 1e-04  207s
+epoch  44  train 0.3116  val 0.3187  val mIoU 0.691 (thin 0.517, shadow 0.546)  lr 1e-04  206s
+epoch  45  train 0.3095  val 0.3205  val mIoU 0.692 (thin 0.522, shadow 0.546)  lr 1e-04  206s
+epoch  46  train 0.3086  val 0.3192  val mIoU 0.696 (thin 0.530, shadow 0.547)  lr 1e-04  206s
+epoch  47  train 0.3095  val 0.3167  val mIoU 0.696 (thin 0.531, shadow 0.547)  lr 1e-04  207s
+epoch  48  train 0.3072  val 0.3188  val mIoU 0.692 (thin 0.520, shadow 0.545)  lr 1e-04  206s
+epoch  49  train 0.3084  val 0.3137  val mIoU 0.698 (thin 0.534, shadow 0.552)  lr 1e-04  207s
+epoch  50  train 0.3068  val 0.3207  val mIoU 0.696 (thin 0.535, shadow 0.547)  lr 1e-04  206s
+epoch  51  train 0.3059  val 0.3176  val mIoU 0.694 (thin 0.523, shadow 0.550)  lr 1e-04  205s
+epoch  52  train 0.3060  val 0.3152  val mIoU 0.697 (thin 0.530, shadow 0.552)  lr 1e-04  206s
+epoch  53  train 0.3061  val 0.3147  val mIoU 0.698 (thin 0.527, shadow 0.556)  lr 1e-04  207s
+epoch  54  train 0.3052  val 0.3153  val mIoU 0.699 (thin 0.534, shadow 0.557)  lr 1e-05  205s
+epoch  55  train 0.3037  val 0.3138  val mIoU 0.698 (thin 0.530, shadow 0.556)  lr 1e-05  206s
+epoch  56  train 0.3011  val 0.3124  val mIoU 0.700 (thin 0.534, shadow 0.558)  lr 1e-05  206s
+epoch  57  train 0.3016  val 0.3141  val mIoU 0.699 (thin 0.534, shadow 0.555)  lr 1e-05  206s
+epoch  58  train 0.3011  val 0.3136  val mIoU 0.699 (thin 0.531, shadow 0.556)  lr 1e-05  206s
+epoch  59  train 0.3004  val 0.3142  val mIoU 0.700 (thin 0.534, shadow 0.557)  lr 1e-05  205s
+epoch  60  train 0.3017  val 0.3133  val mIoU 0.699 (thin 0.531, shadow 0.558)  lr 1e-05  206s
+epoch  61  train 0.3026  val 0.3153  val mIoU 0.698 (thin 0.530, shadow 0.557)  lr 1e-06  206s
+epoch  62  train 0.3013  val 0.3137  val mIoU 0.699 (thin 0.530, shadow 0.558)  lr 1e-06  207s
+epoch  63  train 0.3003  val 0.3116  val mIoU 0.699 (thin 0.529, shadow 0.560)  lr 1e-06  206s
+epoch  64  train 0.3013  val 0.3132  val mIoU 0.698 (thin 0.527, shadow 0.555)  lr 1e-06  205s
+epoch  65  train 0.2998  val 0.3134  val mIoU 0.700 (thin 0.534, shadow 0.556)  lr 1e-06  205s
+epoch  66  train 0.3002  val 0.3147  val mIoU 0.699 (thin 0.530, shadow 0.557)  lr 1e-06  206s
+epoch  67  train 0.3003  val 0.3134  val mIoU 0.699 (thin 0.532, shadow 0.556)  lr 1e-06  205s
+epoch  68  train 0.2998  val 0.3131  val mIoU 0.699 (thin 0.532, shadow 0.556)  lr 1e-07  206s
+epoch  69  train 0.2998  val 0.3117  val mIoU 0.700 (thin 0.533, shadow 0.556)  lr 1e-07  206s
+epoch  70  train 0.3019  val 0.3123  val mIoU 0.699 (thin 0.531, shadow 0.556)  lr 1e-07  206s
+epoch  71  train 0.2997  val 0.3106  val mIoU 0.701 (thin 0.534, shadow 0.559)  lr 1e-07  207s
+epoch  72  train 0.3009  val 0.3115  val mIoU 0.701 (thin 0.535, shadow 0.557)  lr 1e-07  207s
+epoch  73  train 0.3011  val 0.3137  val mIoU 0.700 (thin 0.535, shadow 0.555)  lr 1e-07  206s
+epoch  74  train 0.2994  val 0.3122  val mIoU 0.700 (thin 0.532, shadow 0.558)  lr 1e-07  205s
+epoch  75  train 0.2993  val 0.3138  val mIoU 0.699 (thin 0.533, shadow 0.555)  lr 1e-07  206s
+epoch  76  train 0.3008  val 0.3127  val mIoU 0.699 (thin 0.531, shadow 0.557)  lr 1e-08  205s
+epoch  77  train 0.2994  val 0.3130  val mIoU 0.697 (thin 0.527, shadow 0.555)  lr 1e-08  205s
+epoch  78  train 0.3008  val 0.3122  val mIoU 0.700 (thin 0.535, shadow 0.555)  lr 1e-08  206s
+epoch  79  train 0.3003  val 0.3125  val mIoU 0.700 (thin 0.534, shadow 0.557)  lr 1e-08  205s
+epoch  80  train 0.3009  val 0.3102  val mIoU 0.700 (thin 0.534, shadow 0.557)  lr 1e-08  206s
+epoch  81  train 0.2994  val 0.3137  val mIoU 0.700 (thin 0.533, shadow 0.558)  lr 1e-08  205s
+epoch  82  train 0.3006  val 0.3131  val mIoU 0.699 (thin 0.531, shadow 0.557)  lr 1e-08  206s
+epoch  83  train 0.3010  val 0.3116  val mIoU 0.700 (thin 0.532, shadow 0.558)  lr 1e-08  206s
+epoch  84  train 0.3004  val 0.3103  val mIoU 0.699 (thin 0.529, shadow 0.555)  lr 1e-08  205s
+epoch  85  train 0.3009  val 0.3123  val mIoU 0.699 (thin 0.532, shadow 0.556)  lr 1e-08  205s
+epoch  86  train 0.3015  val 0.3140  val mIoU 0.699 (thin 0.531, shadow 0.556)  lr 1e-08  206s
+epoch  87  train 0.3005  val 0.3120  val mIoU 0.700 (thin 0.532, shadow 0.557)  lr 1e-08  204swandb: updating run metadata
+wandb: 
+wandb: Run history:
+wandb:           epoch ▁▁▁▁▁▂▂▂▂▂▃▃▃▃▃▄▄▄▄▄▅▅▅▅▅▅▆▆▆▆▆▆▇▇▇█████
+wandb:              lr █████████████▂▂▂▂▂▂▂▂▂▂▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:   test_F1_clear ▁
+wandb:  test_F1_shadow ▁
+wandb:   test_F1_thick ▁
+wandb:    test_F1_thin ▁
+wandb:  test_IoU_clear ▁
+wandb: test_IoU_shadow ▁
+wandb:  test_IoU_thick ▁
+wandb:   test_IoU_thin ▁
+wandb:             +15 ...
+wandb: 
+wandb: Run summary:
+wandb:           epoch 90
+wandb:              lr 0.0
+wandb:   test_F1_clear 0.92914
+wandb:  test_F1_shadow 0.71949
+wandb:   test_F1_thick 0.90917
+wandb:    test_F1_thin 0.62294
+wandb:  test_IoU_clear 0.86765
+wandb: test_IoU_shadow 0.56188
+wandb:  test_IoU_thick 0.83346
+wandb:   test_IoU_thin 0.45237
+wandb:             +16 ...
+wandb: 
+wandb: 🚀 View run tinyunet16_4b_s1 at: https://wandb.ai/amalmh/onboard-cloud-seg/runs/yns88mxn
+wandb: ⭐️ View project at: https://wandb.ai/amalmh/onboard-cloud-seg
+wandb: Synced 5 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20261125_224119-yns88mxn/logs
+
+epoch  88  train 0.3009  val 0.3106  val mIoU 0.700 (thin 0.534, shadow 0.557)  lr 1e-08  205s
+epoch  89  train 0.2998  val 0.3127  val mIoU 0.700 (thin 0.534, shadow 0.557)  lr 1e-08  205s
+epoch  90  train 0.3008  val 0.3113  val mIoU 0.701 (thin 0.538, shadow 0.557)  lr 1e-08  205s
+early stop: no improvement for 10 epochs
+
+best val loss 0.3102; scoring best model on test
+  TEST a_cloud    BOA 0.910  PA high  63.4%  UA high  73.5%  IoU 0.821
+  TEST b_shadow   BOA 0.843  PA high  15.2%  UA high  40.5%  IoU 0.562
+  TEST c_invalid  BOA 0.902  PA high  61.4%  UA high  80.7%  IoU 0.851
+  TEST 4-class: mIoU 0.679 | IoU clear 0.868, thick 0.833, thin 0.452, shadow 0.562
+  params 1,942,772  GFLOPs 512: 24.36  256: 6.09
