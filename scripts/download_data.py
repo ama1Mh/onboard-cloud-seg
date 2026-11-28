@@ -6,6 +6,7 @@ The data is NOT stored in this repository.
 Usage:
     python scripts/download_data.py --set test     # test split: 13 bands, labels, built-in masks (~9 GB)
     python scripts/download_data.py --set train4   # train/val/test: 4 bands + labels (~24 GB)
+    python scripts/download_data.py --set eval4    # val/test: 4 bands + labels (~3.5 GB, for INT8)
 """
 import argparse
 
@@ -24,6 +25,8 @@ SETS = {
     "train4": ([f"{s}/L1C_{b}.dat" for s in ["train", "val", "test"] for b in BANDS4] +
                [f"{s}/LABEL_manual_hq.dat" for s in ["train", "val", "test"]] +
                [f"{s}/metadata.csv" for s in ["train", "val", "test"]]),
+    "eval4": ([f"{s}/L1C_{b}.dat" for s in ["val", "test"] for b in BANDS4] +
+              [f"{s}/LABEL_manual_hq.dat" for s in ["val", "test"]]),
 }
 
 

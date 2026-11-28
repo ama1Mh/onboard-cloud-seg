@@ -5,3 +5,4 @@ data/raw/
 *.dat
 wandb/
 checkpoints/
+onnx/
