@@ -70,6 +70,11 @@ def main():
     ap.add_argument("--models", nargs="+", default=["tinyunet4", "tinyunet8", "tinyunet16"])
     ap.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2])
     ap.add_argument("--calib", type=int, default=64, help="validation patches for calibration")
+    ap.add_argument("--method", default="minmax", choices=["minmax", "percentile", "entropy"],
+                    help="how activation ranges are chosen during calibration")
+    ap.add_argument("--keep-io-fp32", action="store_true",
+                    help="keep the first and last layers in FP32")
+    ap.add_argument("--tag", default="", help="suffix for output files, e.g. _percentile_io")
     ap.add_argument("--limit", type=int, default=None, help="only the first N test patches")
     ap.add_argument("--onnx-dir", default="onnx")
     ap.add_argument("--out", default="results")
@@ -98,8 +103,9 @@ def main():
             model = build_model(model_name, len(BANDS))
             model.load_state_dict(torch.load(ckpt, map_location="cpu", weights_only=True))
             fp32 = export_onnx(model, len(BANDS), os.path.join(args.onnx_dir, f"{run}_fp32.onnx"))
-            int8 = quantize(fp32, os.path.join(args.onnx_dir, f"{run}_int8.onnx"),
-                            CalibrationReader(args.root, BANDS, n=args.calib))
+            int8 = quantize(fp32, os.path.join(args.onnx_dir, f"{run}_int8{args.tag}.onnx"),
+                            CalibrationReader(args.root, BANDS, n=args.calib),
+                            method=args.method, keep_io_fp32=args.keep_io_fp32)
 
             for precision, path in [("fp32", fp32), ("int8", int8)]:
                 preds = predict_all(session(path), arrays, n)
@@ -119,16 +125,17 @@ def main():
     first = ["run", "precision", "experiment", "BOA_median"]
     df = pd.DataFrame(rows)
     df[first + [c for c in df.columns if c not in first]].round(4).to_csv(
-        os.path.join(args.out, "int8.csv"), index=False)
+        os.path.join(args.out, f"int8{args.tag}.csv"), index=False)
     mc_df = pd.DataFrame(mc_rows)
-    mc_df.round(4).to_csv(os.path.join(args.out, "int8_multiclass.csv"), index=False)
-    pd.DataFrame(lat_rows).round(2).to_csv(os.path.join(args.out, "int8_latency.csv"), index=False)
+    mc_df.round(4).to_csv(os.path.join(args.out, f"int8_multiclass{args.tag}.csv"), index=False)
+    pd.DataFrame(lat_rows).round(2).to_csv(os.path.join(args.out, f"int8_latency{args.tag}.csv"), index=False)
     summary = summarise(mc_df)
-    summary.round(4).to_csv(os.path.join(args.out, "int8_summary.csv"), index=False)
+    summary.round(4).to_csv(os.path.join(args.out, f"int8_summary{args.tag}.csv"), index=False)
     print("\nINT8 - FP32 change (mean over seeds):")
     show = ["model"] + [f"IoU_{k}_mean" for k in ["clear", "thick", "thin", "shadow"]] + ["mIoU_mean"]
     print(summary[summary.precision == "int8_minus_fp32"][show].round(4).to_string(index=False))
-    print(f"\nSaved results to {args.out}/")
+    print(f"\nsettings: method={args.method}, calib={args.calib}, keep_io_fp32={args.keep_io_fp32}")
+    print(f"Saved results to {args.out}/ (tag '{args.tag}')")
 
 
 if __name__ == "__main__":

@@ -47,8 +47,34 @@ class CalibrationReader:
         return None if x is None else {"x": x}
 
 
-def quantize(fp32_path, int8_path, reader):
-    from onnxruntime.quantization import QuantFormat, QuantType, quantize_static
+def io_nodes(model_path):
+    """Names of the first node (reads the input) and last node (writes the output).
+
+    Unnamed nodes are given names first, so they can be excluded from quantization.
+    """
+    import onnx
+    m = onnx.load(model_path)
+    changed = False
+    for k, node in enumerate(m.graph.node):
+        if not node.name:
+            node.name = f"node_{k}"
+            changed = True
+    if changed:
+        onnx.save(m, model_path)
+    inp, out = m.graph.input[0].name, m.graph.output[0].name
+    first = next(n.name for n in m.graph.node if inp in n.input)
+    last = next(n.name for n in reversed(m.graph.node) if out in n.output)
+    return [first, last]
+
+
+def quantize(fp32_path, int8_path, reader, method="minmax", keep_io_fp32=False):
+    """Static INT8 quantization.
+
+    method: "minmax", "percentile" (99.999th percentile of activations) or "entropy".
+    keep_io_fp32: keep the first and last layers in FP32, so the input reflectance and the
+    output logits are not rounded to 8 bits.
+    """
+    from onnxruntime.quantization import CalibrationMethod, QuantFormat, QuantType, quantize_static
     from onnxruntime.quantization.shape_inference import quant_pre_process
     pre = fp32_path.replace(".onnx", "_pre.onnx")
     src = fp32_path
@@ -60,8 +86,16 @@ def quantize(fp32_path, int8_path, reader):
         except Exception as e:
             print(f"  pre-processing attempt failed ({type(e).__name__}); "
                   f"{'trying without symbolic shapes' if not kw else 'using the raw model'}")
+    methods = {"minmax": CalibrationMethod.MinMax, "percentile": CalibrationMethod.Percentile,
+               "entropy": CalibrationMethod.Entropy}
+    extra = {"CalibPercentile": 99.999} if method == "percentile" else {}
+    exclude = io_nodes(src) if keep_io_fp32 else []
+    if exclude:
+        print(f"  kept in FP32: {exclude}")
     quantize_static(src, int8_path, reader, quant_format=QuantFormat.QDQ, per_channel=True,
-                    weight_type=QuantType.QInt8, activation_type=QuantType.QUInt8)
+                    weight_type=QuantType.QInt8, activation_type=QuantType.QUInt8,
+                    calibrate_method=methods[method], nodes_to_exclude=exclude,
+                    extra_options=extra)
     return int8_path
 
 
